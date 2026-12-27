@@ -21,10 +21,11 @@ router.get('/', (req, res) => {
 
 router.post('/', (req, res) => {
   const products = getProducts();
-  const newProduct = req.body;
+  const newProduct = req.body || {};
 
-  if (!newProduct.name || !newProduct.price) {
-    return res.status(400).json({ error: 'Product name and price required' });
+  if (typeof newProduct.name !== 'string' || !newProduct.name.trim() ||
+      !Number.isFinite(newProduct.price) || newProduct.price <= 0) {
+    return res.status(400).json({ error: 'A product name and positive numeric price are required' });
   }
 
   newProduct.id = products.length + 1;
